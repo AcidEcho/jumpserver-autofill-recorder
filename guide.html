@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>JumpServer 代填脚本录制器 · 使用说明</title>
+<style>
+  :root { --brand:#1e6fd9; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:40px 24px 80px; background:var(--bg);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:#1f2328; }
+  .wrap { max-width:860px; margin:0 auto; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:36px 44px 44px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:#6b7280; font-size:14px; margin-bottom:28px; }
+  h2 { font-size:17px; margin:34px 0 12px; padding-left:10px; border-left:4px solid var(--brand); }
+  ol.steps { padding-left:22px; margin:0; }
+  ol.steps > li { margin-bottom:14px; }
+  ol.steps > li.sub { font-size:13px; color:#6b7280; margin-top:-8px; margin-bottom:14px; }
+  kbd { display:inline-block; padding:1px 7px; border:1px solid #c9ced4; border-bottom-width:2px;
+    border-radius:5px; background:#fafbfc; font:12px/1.6 ui-monospace,Menlo,Consolas,monospace; }
+  code { padding:2px 6px; background:#f2f4f7; border-radius:4px;
+    font:13px/1.6 ui-monospace,Menlo,Consolas,monospace; color:#0b4a9c; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th,td { border:1px solid var(--line); padding:8px 12px; text-align:left; }
+  th { background:#f6f8fa; font-weight:600; white-space:nowrap; }
+  .note { background:#fff8e6; border:1px solid #f5d78e; border-radius:8px; padding:12px 16px; margin:16px 0; }
+  .ok  { background:#eef8f0; border:1px solid #b6e0c0; border-radius:8px; padding:12px 16px; margin:16px 0; }
+  .warn{ background:#fdeeee; border:1px solid #f3b7b7; border-radius:8px; padding:12px 16px; margin:16px 0; }
+  pre { background:#0f172a; color:#d7e0ee; padding:16px 18px; border-radius:8px; overflow:auto;
+    font:13px/1.6 ui-monospace,Menlo,Consolas,monospace; }
+  pre .k { color:#7dd3fc; } pre .s { color:#fca5a5; } pre .c { color:#7c8899; }
+  .tip { color:#6b7280; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>JumpServer 代填脚本录制器</h1>
+  <div class="sub">在浏览器中录制一次登录操作，生成 JumpServer Web 资产「自动代填」所需的脚本 JSON。</div>
+
+  <h2>一、安装扩展（每台电脑一次）</h2>
+  <ol class="steps">
+    <li>把扩展目录打包成 <code>.zip</code> 分发，解压到本地固定目录。<b>解压后不要再移动或改名</b>，否则扩展会失效。</li>
+    <li>打开 <code>chrome://extensions</code>，右上角开启<b>「开发者模式」</b>。</li>
+    <li>点左上角<b>「加载已解压的扩展程序」</b>，选中第 1 步的目录（选目录本身，不用进到里面）。</li>
+    <li>在 <code>chrome://extensions/shortcuts</code> 中确认快捷键 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> 未与其它扩展冲突。</li>
+  </ol>
+  <div class="tip">无需上架应用商店，也无需企业策略下发。Edge 及基于 Chromium 的浏览器操作步骤相同。</div>
+
+  <h2>二、录制登录操作</h2>
+  <ol class="steps">
+    <li>打开目标系统的<b>登录页</b>。</li>
+    <li>在面板选择目标版本。默认采用通用兼容。使用旧版 Chrome 执行器时选择 <b>v4 Chrome</b>，使用 WebLite 时选择 <b>v5 WebLite</b>。</li>
+    <li>点工具栏上的扩展图标开始录制。每个标签页独立录制，刷新后可继续。关闭标签页前请先复制需要的步骤。</li>
+    <li>顶层页面的协议、主机或端口变化时，录制会暂停。单点登录请选择<b>「继续跨站登录」</b>，这会把上一段步骤带到新站。需要分开保存时，选择<b>「在本站独立录制」</b>或<b>「继续本站草稿」</b>。</li>
+    <li>按实际顺序操作：<b>点一下账号框 → 点一下密码框 → 点登录按钮</b> → 若出现验证码输入框，点选该输入框。</li>
+    <li class="sub">不需要真的把账号密码敲一遍：<b>点到输入框就已经记录了它的定位</b>，账号自动填 <code>{USERNAME}</code>、密码自动填 <code>{SECRET}</code>，验证码框自动变成 <code>code</code> 命令。
+        浏览器或网站本身记住了账号密码时，直接点一下即可（连点几下也没关系，只记一条）。
+        只有「插件认不出这是什么框、且框里是空的」时，才会等你输入（约 1 秒后再落地）。</li>
+    <li>回到右下角面板，点<b>「停止录制」</b>；如需补充步骤，点<b>「继续录制」</b>。</li>
+    <li>用 ↑ ↓ 调整同一框架内的步骤顺序。点击选择器或等待秒数可修改。删除框架切换步骤前，先删除依赖该框架的操作。</li>
+    <li>点<b>「校验选择器」</b>：在当前页面实际查询每个选择器，命中数不为 1 的会标红。</li>
+    <li>处理标红的兼容性问题后点<b>「复制 JSON」</b>，粘贴到 Web 资产的脚本字段。脚本及高级字段取决于 JumpServer 授权。使用 basic 模式时可点击面板底部的选择器，逐个复制到对应字段。</li>
+  </ol>
+
+  <h2>三、输出示例</h2>
+  <pre>[{"step":1,"target":"name=username","command":"type","value":"{USERNAME}"},
+ {"step":2,"target":"name=password","command":"type","value":"{SECRET}"},
+ {"step":3,"target":"id=login_button","command":"click","value":""},
+ {"step":4,"target":"name=sms_code","command":"code","value":""}]</pre>
+
+  <h2>四、字段说明（与 JumpServer 后端解析规则一致）</h2>
+  <table>
+    <tr><th>字段</th><th>取值</th><th>说明</th></tr>
+    <tr><td>step</td><td>正整数</td><td>按编号执行，通用和 v5 脚本最多 128 步。</td></tr>
+    <tr><td>target</td><td><code>id=</code> <code>name=</code> <code>class_name=</code> <code>css=</code> <code>css_selector=</code> <code>xpath=</code></td>
+        <td>按第一个 <code>=</code> 拆分，v5 还支持 <code>type=</code>。basic 选择器最多 128 字符，通用和 v5 脚本选择器最多 1024 字符。<br>
+        框架随机生成的 id（如 <code>ed-id-821-4</code>、<code>el-id-8212-4</code>、<code>:r1:</code>、<code>input-3</code>）会被自动跳过，
+        改用 placeholder / 稳定 class / 文本 XPath 等定位；面板上会标出被跳过的原 id，便于人工复核。</td></tr>
+    <tr><td>command</td><td><code>type</code> / <code>click</code> / <code>code</code> / <code>sleep</code></td>
+        <td>依次表示追加输入、点击、人工验证码和等待。请检查回放页面已有的默认值，避免重复填写。</td></tr>
+    <tr><td>value</td><td>字符串</td><td>账号和密码使用 <code>{USERNAME}</code> 和 <code>{SECRET}</code>。通用和 v5 模式最多 4096 字符。</td></tr>
+    <tr><td>origin</td><td>跨站来源</td><td>从资产原站开始录制。通用及 v5 模式会为跨站步骤自动记录协议、主机和端口。</td></tr>
+  </table>
+
+  <h2>五、注意事项</h2>
+  <div class="warn">
+    <b>① 复制前检查普通文本。</b>识别出的账号和密码分别使用 <code>{USERNAME}</code> 和 <code>{SECRET}</code>，验证码使用 <code>code</code>。普通文本按原值导出。遇到未识别的敏感字段，请删除该步骤。
+  </div>
+  <div class="warn">
+    <b>② iframe 需要 v4 Chrome。</b>录制器会自动补充 <code>select_frame</code>。WebLite 仅支持主页面。跨域 iframe 内的选择器需要手动确认。
+  </div>
+  <div class="warn">
+    <b>③ 使用「＋等待」插入停顿。</b>通用模式允许 1–30 秒，v4 允许 1–60 秒，v5 允许 0–30 秒。
+  </div>
+  <div class="note">
+    <b>④ v5 的「＋ 条件与验证」</b>支持等待元素出现（<code>check</code>）、人工交互（<code>interactive</code>）和登录成功检测（<code>success</code>）。输入选择器或使用「页面选取」。可选交互在页面就绪且目标缺失时跳过。成功检测应放在最后一步，选取登录成功后才出现的元素。点击已有选择器可设置 1–180 秒超时。
+  </div>
+  <div class="note">
+    <b>⑤ 录制完成后，在目标系统的登录页上再点一次「校验选择器」。</b>若目标系统在登录页注入 iframe 或存在延迟渲染，
+    请等表单加载完成。校验会按步骤切换到对应的同源 iframe，未命中或命中多个元素时会标红。
+  </div>
+
+  <h2>六、常见问题</h2>
+  <table>
+    <tr><th>现象</th><th>原因 / 处理</th></tr>
+    <tr><td>点图标没反应</td><td>Chrome 内置页（<code>chrome://</code>、扩展商店、新标签页）不注入脚本，请先切到普通 http(s) 页面。
+        普通页面上点图标会自动补注入脚本并弹出面板；扩展刚加载 / 刚刷新过时也会自动给已打开的页面补一次，一般不用再手动刷新。</td></tr>
+    <tr><td>重复点击输入框没有新增步骤</td><td>同一轮录制中，修改输入会更新原步骤。输入框从账号切换为密码或验证码时会新增步骤。需要重录时，删除该步骤后重新点击输入框即可。</td></tr>
+    <tr><td>点「清空」「停止录制」没反应</td><td>现在这两个按钮会先在本地立即生效（步骤数变 0 / 按钮变「继续录制」），再通知后台。若后台没收到，面板顶部会提示「操作未送达后台，请再点一次」；若提示红色「扩展已重新加载……刷新本页面」，说明扩展刚被重载过，刷新页面即可恢复。</td></tr>
+    <tr><td>面板没出来 / 突然消失了</td><td>先刷新页面一次。面板被 ✕ 收起后不会再自动弹（避免干扰），下次点图标「开始录制」时会重新出现。</td></tr>
+    <tr><td>步骤录出来了但执行时找不到元素</td><td>页面跳转后元素被重绘。在按「继续录制」补录新页面上的步骤前，先停一下等页面加载完。</td></tr>
+    <tr><td>导出结果中有大量 <code>css=</code> 长路径</td><td>说明原元素没有稳定的 id / name。这类选择器可以命中，但页面改版后容易失效，建议手动改成业务属性。</td></tr>
+    <tr><td>步骤中出现了 <code>__jms_recorder_host__</code></td><td>面板自身的点击已排除，正常情况下不会出现。如出现，直接删除该步骤即可。</td></tr>
+    <tr><td>只需账号、密码和登录按钮</td><td>选择 <code>basic</code>，在面板下方分别复制选择器。v5 模式还可从成功检测和人工交互步骤提取对应的高级字段。</td></tr>
+  </table>
+</div>
+</body>
+</html>

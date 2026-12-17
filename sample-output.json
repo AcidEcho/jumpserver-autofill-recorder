@@ -1,0 +1,17 @@
+{
+  "_comment": "插件在测试页上录制一次完整登录后导出的真实结果（Test C 17/17 断言通过）",
+  "_usage": "整段数组直接粘到 JumpServer Web 资产 → Web 设置 → 自动代填=script → 脚本",
+  "script": [
+    { "step": 1, "target": "name=username", "command": "type", "value": "{USERNAME}" },
+    { "step": 2, "target": "name=password", "command": "type", "value": "{SECRET}" },
+    { "step": 3, "target": "id=login_button", "command": "click", "value": "" },
+    { "step": 4, "target": "name=sms_code", "command": "code", "value": "" },
+    { "step": 5, "target": "id=code_submit", "command": "click", "value": "" },
+    { "step": 6, "target": "2", "command": "sleep", "value": "" }
+  ],
+  "basic_trio": {
+    "username_selector": "name=username",
+    "password_selector": "name=password",
+    "submit_selector": "id=login_button"
+  }
+}

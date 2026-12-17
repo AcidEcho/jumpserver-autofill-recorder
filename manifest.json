@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "JumpServer 代填脚本录制器",
+  "version": "1.2.1",
+  "description": "录制浏览器中的登录操作，生成 JumpServer Web 资产自动代填所需的脚本 JSON。",
+  "permissions": ["storage", "activeTab", "scripting", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "开始 / 停止录制 JumpServer 代填脚本"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_idle",
+      "js": ["selectors.js", "fields.js", "steps.js", "compatibility.js", "panel.js", "content.js"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Alt+Shift+R"
+      },
+      "description": "开始 / 停止录制代填脚本"
+    }
+  }
+}
